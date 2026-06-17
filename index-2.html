@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eva Vega — Soporte al Cliente Bilingüe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15282E;
+    --ink-soft:#4A6470;
+    --paper:#F3F8FA;
+    --panel:#FFFFFF;
+    --signal:#0E8CA8;
+    --signal-soft:#DCF1F5;
+    --accent:#3FB6E0;
+    --line:#CFE2E8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Header / status bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;color:var(--ink-soft);}
+  .lang-toggle{display:flex;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .lang-toggle button{
+    border:none;background:var(--panel);color:var(--ink-soft);padding:6px 14px;cursor:pointer;
+    font-family:inherit;font-size:inherit;letter-spacing:0.03em;
+  }
+  .lang-toggle button.active{background:var(--ink);color:var(--paper);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 48px;}
+  .ticket-id{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:8px;margin-bottom:22px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);display:inline-block;flex-shrink:0;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(38px,6vw,58px);
+    line-height:1.05;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--signal);}
+  .subhead{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:560px;
+    line-height:1.55;
+    margin:0 0 28px;
+  }
+  .contact-row{display:flex;flex-wrap:wrap;gap:18px;font-family:'IBM Plex Mono',monospace;font-size:13px;}
+  .contact-row a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .contact-row a:hover{border-color:var(--signal);color:var(--signal);}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:48px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px;flex-wrap:wrap;gap:8px;}
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;
+    color:var(--ink-soft);text-transform:uppercase;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:28px;margin:0;letter-spacing:-0.01em;
+  }
+
+  /* ---------- Metrics log ---------- */
+  .log{
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);
+  }
+  .log-row{
+    display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;
+    padding:16px 20px;border-bottom:1px solid var(--line);
+  }
+  .log-row:last-child{border-bottom:none;}
+  .log-metric{
+    font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:500;color:var(--signal);
+  }
+  .log-desc{font-size:14px;color:var(--ink-soft);line-height:1.5;}
+  .log-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);
+    background:var(--signal-soft);padding:4px 9px;border-radius:3px;white-space:nowrap;
+  }
+
+  /* ---------- Case cards ---------- */
+  .cases{display:flex;flex-direction:column;gap:14px;}
+  .case{
+    border:1px solid var(--line);border-radius:4px;background:var(--panel);
+    padding:22px 24px;
+  }
+  .case-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;}
+  .case-status{
+    display:flex;align-items:center;gap:7px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.05em;
+    color:var(--signal);text-transform:uppercase;
+  }
+  .case-cat{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);
+    border:1px solid var(--line);padding:3px 9px;border-radius:3px;
+  }
+  .case h3{font-family:'Fraunces',serif;font-weight:500;font-size:19px;margin:0 0 8px;}
+  .case p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  .case p strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Skills grid ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .skill-group h4{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;
+    color:var(--accent);text-transform:uppercase;margin:0 0 12px;
+  }
+  .skill-group ul{margin:0;padding:0;list-style:none;}
+  .skill-group li{
+    font-size:14.5px;color:var(--ink);padding:7px 0;border-bottom:1px solid var(--line);
+  }
+  .skill-group li:last-child{border-bottom:none;}
+
+  /* ---------- Footer / CTA ---------- */
+  footer{padding:56px 0 64px;border-top:1px solid var(--line);}
+  .cta-box{
+    background:var(--ink);color:var(--paper);border-radius:6px;
+    padding:40px 36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+  }
+  .cta-box h3{font-family:'Fraunces',serif;font-weight:500;font-size:24px;margin:0 0 6px;}
+  .cta-box p{margin:0;color:#A9C2C9;font-size:14.5px;}
+  .cta-link{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper);
+    border:1px solid #4A5550;padding:11px 20px;border-radius:4px;text-decoration:none;
+    white-space:nowrap;transition:border-color .15s;
+  }
+  .cta-link:hover{border-color:var(--paper);}
+  .fineprint{margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);text-align:center;}
+
+  [data-es]{display:block;}
+  [data-en]{display:none;}
+  body.lang-en [data-es]{display:none;}
+  body.lang-en [data-en]{display:block;}
+  span[data-es],span[data-en]{display:inline;}
+  body.lang-en span[data-es]{display:none;}
+  body.lang-en span[data-en]{display:inline;}
+
+  @media (max-width:640px){
+    .log-row{grid-template-columns:1fr;gap:6px;text-align:left;}
+    .log-tag{justify-self:start;}
+    .skills-grid{grid-template-columns:1fr;}
+    .cta-box{padding:30px 24px;}
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .case, .log-row{transition:background .2s ease;}
+    .case:hover{background:#F7FBFC;}
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">EVA VEGA — CX / TIER 2</span>
+    <div class="lang-toggle">
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="ticket-id"><span class="dot"></span>
+      <span data-es>TICKET #001 — ESTADO: RESUELTO</span>
+      <span data-en>TICKET #001 — STATUS: RESOLVED</span>
+    </div>
+    <h1>
+      <span data-es>Resuelvo problemas complejos<br>de clientes, <em>con calma.</em></span>
+      <span data-en>I resolve complex customer<br>problems, <em>calmly.</em></span>
+    </h1>
+    <p class="subhead">
+      <span data-es>Asesora Senior (Nivel 2) bilingüe (inglés/español) con más de 6 años en Apple Support y T-Mobile. Especializada en escalaciones, disputas de facturación y reemplazo de equipos.</span>
+      <span data-en>Bilingual (English/Spanish) Senior Advisor (Tier 2) with 6+ years across Apple Support and T-Mobile. Specialized in escalations, billing disputes, and device replacement.</span>
+    </p>
+    <div class="contact-row">
+      <a href="mailto:evavegatech@outlook.com">evavegatech@outlook.com</a>
+      <a href="https://www.linkedin.com/in/evavega1717" target="_blank">linkedin.com/in/evavega1717</a>
+    </div>
+  </div>
+</header>
+
+<section id="metrics">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><span data-es>Registro de métricas</span><span data-en>Metrics log</span></h2>
+      <span class="section-label"><span data-es>Verificado por Telus Digital</span><span data-en>Verified by Telus Digital</span></span>
+    </div>
+    <div class="log">
+      <div class="log-row">
+        <div class="log-metric">95%+</div>
+        <div class="log-desc">
+          <span data-es>Resolución en primer contacto — el cliente resuelve su problema sin necesidad de transferencia o seguimiento.</span>
+          <span data-en>First-contact resolution — the customer's issue is resolved without transfer or follow-up needed.</span>
+        </div>
+        <div class="log-tag">FCR</div>
+      </div>
+      <div class="log-row">
+        <div class="log-metric">100%</div>
+        <div class="log-desc">
+          <span data-es>Precisión en ajustes y disputas de facturación, auditada por control de calidad (QA).</span>
+          <span data-en>Accuracy on billing adjustments and disputes, audited through QA review.</span>
+        </div>
+        <div class="log-tag">QA</div>
+      </div>
+      <div class="log-row">
+        <div class="log-metric">6+ <span style="font-size:14px;color:var(--ink-soft);">años / yrs</span></div>
+        <div class="log-desc">
+          <span data-es>Experiencia combinada en soporte técnico y de cuentas, Apple Support y T-Mobile.</span>
+          <span data-en>Combined technical and account support experience, Apple Support and T-Mobile.</span>
+        </div>
+        <div class="log-tag">NIVEL 4 / L4</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><span data-es>Casos de resolución</span><span data-en>Resolution cases</span></h2>
+      <span class="section-label"><span data-es>Anonimizado</span><span data-en>Anonymized</span></span>
+    </div>
+    <div class="cases">
+
+      <div class="case">
+        <div class="case-top">
+          <span class="case-status"><span class="dot"></span><span data-es>Resuelto</span><span data-en>Resolved</span></span>
+          <span class="case-cat"><span data-es>Facturación</span><span data-en>Billing</span></span>
+        </div>
+        <h3><span data-es>Disputa de cargo internacional no reconocido</span><span data-en>Disputed unrecognized international charge</span></h3>
+        <p>
+          <span data-es><strong>Situación:</strong> Cliente reportó un cargo desconocido en su factura y exigía cancelar el servicio. <strong>Acción:</strong> Revisé el historial de la cuenta, identifiqué el origen del cargo (itinerancia internacional no declarada) y expliqué la causa en términos simples. <strong>Resultado:</strong> Ajuste aprobado el mismo día, cliente retenido y caso documentado para evitar recurrencia.</span>
+          <span data-en><strong>Situation:</strong> Customer reported an unrecognized charge and demanded to cancel service. <strong>Action:</strong> Reviewed account history, identified the source (undeclared international roaming), and explained the cause in plain terms. <strong>Result:</strong> Adjustment approved same-day, customer retained, case documented to prevent recurrence.</span>
+        </p>
+      </div>
+
+      <div class="case">
+        <div class="case-top">
+          <span class="case-status"><span class="dot"></span><span data-es>Resuelto</span><span data-en>Resolved</span></span>
+          <span class="case-cat"><span data-es>Escalación</span><span data-en>Escalation</span></span>
+        </div>
+        <h3><span data-es>Reemplazo de equipo bajo presión de tiempo</span><span data-en>Device replacement under time pressure</span></h3>
+        <p>
+          <span data-es><strong>Situación:</strong> Cliente con equipo defectuoso necesitaba reemplazo antes de un viaje al día siguiente. <strong>Acción:</strong> Escalé el caso por la vía correcta, prioricé el envío exprés y mantuve al cliente informado en cada paso. <strong>Resultado:</strong> Equipo entregado a tiempo, sin necesidad de reabrir el ticket.</span>
+          <span data-en><strong>Situation:</strong> Customer with a defective device needed a replacement before traveling the next day. <strong>Action:</strong> Escalated through the correct channel, prioritized expedited shipping, kept the customer informed at every step. <strong>Result:</strong> Device delivered on time, no ticket reopened.</span>
+        </p>
+      </div>
+
+      <div class="case">
+        <div class="case-top">
+          <span class="case-status"><span class="dot"></span><span data-es>Resuelto</span><span data-en>Resolved</span></span>
+          <span class="case-cat"><span data-es>Mentoría</span><span data-en>Mentoring</span></span>
+        </div>
+        <h3><span data-es>Apoyo a asesor junior en llamada en vivo</span><span data-en>Live-call support for a junior advisor</span></h3>
+        <p>
+          <span data-es><strong>Situación:</strong> Asesor nuevo enfrentaba un cliente molesto sin saber cómo proceder. <strong>Acción:</strong> Guié al asesor en tiempo real sin tomar el control de la llamada, dándole el lenguaje exacto para calmar y resolver. <strong>Resultado:</strong> Cliente satisfecho, asesor capacitado para casos similares en el futuro.</span>
+          <span data-en><strong>Situation:</strong> A new advisor faced an upset customer without knowing how to proceed. <strong>Action:</strong> Coached the advisor in real time without taking over the call, giving them exact language to de-escalate and resolve. <strong>Result:</strong> Customer satisfied, advisor equipped to handle similar cases going forward.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2><span data-es>Capacidades</span><span data-en>Capabilities</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4><span data-es>Atención al cliente</span><span data-en>Customer support</span></h4>
+        <ul>
+          <li><span data-es>Soporte por voz, chat y correo</span><span data-en>Voice, chat & email support</span></li>
+          <li><span data-es>Manejo de escalaciones</span><span data-en>Escalation handling</span></li>
+          <li><span data-es>Disputas y ajustes de facturación</span><span data-en>Billing disputes & adjustments</span></li>
+          <li><span data-es>Reemplazo y diagnóstico de equipos</span><span data-en>Device diagnostics & replacement</span></li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4><span data-es>Operación y calidad</span><span data-en>Operations & quality</span></h4>
+        <ul>
+          <li><span data-es>Revisión de control de calidad (QA)</span><span data-en>QA review</span></li>
+          <li><span data-es>Mentoría a personal nuevo</span><span data-en>Staff mentoring</span></li>
+          <li><span data-es>Documentación de casos</span><span data-en>Case documentation</span></li>
+          <li><span data-es>Bilingüe inglés/español (C1)</span><span data-en>Bilingual English/Spanish (C1)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h3><span data-es>¿Listo para resolver tu próximo ticket?</span><span data-en>Ready to resolve your next ticket?</span></h3>
+        <p><span data-es>Disponible remoto — voz, chat y correo.</span><span data-en>Available remote — voice, chat & email.</span></p>
+      </div>
+      <a class="cta-link" href="mailto:evavegatech@outlook.com"><span data-es>Escribir un correo</span><span data-en>Send an email</span></a>
+    </div>
+    <p class="fineprint">Eva Cristina Vega Paz — Guatemala City · evavegatech@outlook.com · linkedin.com/in/evavega1717</p>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+</script>
+
+</body>
+</html>
